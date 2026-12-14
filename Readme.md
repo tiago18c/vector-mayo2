@@ -7,7 +7,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by a [MAYO
 
 | | |
 |---|---|
-| Program ID | `mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1` |
+| Program ID | `FcSXVKRrNtx9VNKjUrk8JtFxLQGwqSnTFT74KTiEUAPq` |
 | Identity | the 2,928-byte public key, then 119,712 bytes prepared from it |
 | Signature | 239 bytes |
 | The key signs | `"vector:" \|\| message` |
@@ -37,7 +37,7 @@ import { PublicKey } from "@solana/web3.js";
 import { execute, signed, vectorSigner } from "@blueshift-gg/vector";
 
 const signer = vectorSigner({
-  verifier: new PublicKey("mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1"),
+  verifier: new PublicKey("FcSXVKRrNtx9VNKjUrk8JtFxLQGwqSnTFT74KTiEUAPq"),
   identity: publicKey,
   identityLength: 122_640,
   sign: (message) => mayo2.sign(signed(message), secretKey),

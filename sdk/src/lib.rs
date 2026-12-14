@@ -11,7 +11,7 @@ use vector_signer::{signed, SignError, VectorSigner};
 
 #[cfg(feature = "idl")]
 codama::codama_program!(name = "vector-mayo2");
-declare_id!("mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1");
+declare_id!("FcSXVKRrNtx9VNKjUrk8JtFxLQGwqSnTFT74KTiEUAPq");
 
 /// Length of a public key: what an account is created with.
 pub const PUBLIC_KEY_LEN: usize = 2_928;
