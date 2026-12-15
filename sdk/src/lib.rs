@@ -47,9 +47,17 @@ enum Instruction {
         codama(account(name = "vector", docs = "The vector account, which stores the key")),
         codama(account(
             name = "message",
-            docs = "The message, as an address: no account is there"
+            docs = "The message, as an address: no account is there",
+            display(skip = always)
+        )),
+        codama(display(
+            intent = "Verify MAYO-2 signature",
+            interpolated_intent = "Verify MAYO-2 signature by vector ${accounts.vector}"
         ))
     )]
-    Verify { signature: [u8; 239] } = 0,
+    Verify {
+        #[cfg_attr(feature = "idl", codama(display(skip = always)))]
+        signature: [u8; 239],
+    } = 0,
 }
 const _: () = assert!(size_of::<Instruction>() == 1 + SIGNATURE_LEN);
