@@ -7,10 +7,10 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by a [MAYO
 
 | | |
 |---|---|
-| Program ID | `mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1` |
+| Program ID | `D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW` |
 | Identity | the 2,928-byte public key, then 119,712 bytes prepared from it |
 | Signature | 239 bytes |
-| The key signs | `"vector:" \|\| message` |
+| The key signs | `"vector:" \|\| digest` |
 | Compute units | 429K, with the `Advance`; about 6.9M once, to register |
 | Account | 122,752 bytes, 0.855 SOL of rent |
 
@@ -37,7 +37,7 @@ import { PublicKey } from "@solana/web3.js";
 import { execute, signed, vectorSigner } from "@blueshift-gg/vector";
 
 const signer = vectorSigner({
-  verifier: new PublicKey("mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1"),
+  verifier: new PublicKey("D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW"),
   identity: publicKey,
   identityLength: 122_640,
   sign: (message) => mayo2.sign(signed(message), secretKey),
@@ -60,7 +60,7 @@ Verifying against the public key expands it first, at about 5.5 million compute 
 
 Nobody can store a wrong one. Every byte after the public key is this program's answer, computed onchain from the public key in the account. Anyone can send the `Initialize`s, and the account acts for no one until the last.
 
-It refuses a next key: a MAYO-2 account keeps its key.
+It has no account of its own, so it refuses a `Verify` with any account after the digest.
 
 ## This repository
 

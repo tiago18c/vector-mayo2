@@ -159,8 +159,8 @@ impl Registration {
         if nonce == [0; 32] {
             nonce = NONCE;
         }
-        let prepared = unsigned(&MAYO2, &self.pk, &[], nonce, &[]);
-        let signature = sign(&prepared.message, &self.sk);
+        let prepared = unsigned(&MAYO2, &self.pk, SIGNATURE_LEN, None, nonce, &[]);
+        let signature = sign(&prepared.digest, &self.sk);
         process_transaction(
             &self.mollusk,
             &prepared.finish(&[signature]).unwrap(),
@@ -373,7 +373,6 @@ fn an_account_migrates_to_another_key() {
 /// An account at `NONCE`, and the message of an empty advance on it.
 struct World {
     mollusk: Mollusk,
-    pk: PublicKey,
     sk: mayo2::SecretKey,
     accounts: [(Address, Account); 1],
     message: [u8; 32],
@@ -388,13 +387,12 @@ impl World {
         let (pk, sk) = keypair(1);
         let rent = mollusk.sysvars.rent.minimum_balance(account_len(&stored));
         let account = build_vector_account(NONCE, &MAYO2, &pk, rent, &stored);
-        let prepared = unsigned(&MAYO2, &pk, &[], NONCE, &[]);
+        let prepared = unsigned(&MAYO2, &pk, SIGNATURE_LEN, None, NONCE, &[]);
         Self {
             mollusk,
-            pk,
             sk,
             accounts: [(find_vector_pda(&MAYO2, &pk).0, account)],
-            message: prepared.message,
+            message: prepared.digest,
             prepared,
         }
     }
@@ -460,20 +458,6 @@ fn a_signature_of_another_length_is_refused() {
     ] {
         world.refuses(signature, ProgramError::InvalidInstructionData);
     }
-}
-
-/// The key never changes. A next key, validly signed, is refused.
-#[test]
-fn a_next_key_is_refused() {
-    let world = World::new();
-    let next_key = world.accounts[0].1.data[VectorAccount::HEADER_LEN..].to_vec();
-    let prepared = unsigned(&MAYO2, &world.pk, &next_key, NONCE, &[]);
-    let result = world.run(&prepared, &sign(&prepared.message, &world.sk));
-    assert_eq!(
-        result.program_result,
-        TransactionProgramResult::Failure(0, ProgramError::InvalidInstructionData)
-    );
-    assert_eq!(result.resulting_accounts, world.accounts);
 }
 
 /// Anything but a whole prepared key after the public key verifies nothing.

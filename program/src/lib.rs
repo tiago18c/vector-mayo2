@@ -14,7 +14,7 @@
 //! # Verify
 //!
 //! See [`vector_interface::verify`]. A signature is 239 bytes, over
-//! `"vector:" || message`.
+//! `"vector:" || digest`.
 #![no_std]
 
 use pinocchio::{cpi::set_return_data, error::ProgramError, AccountView, Address, ProgramResult};
@@ -23,7 +23,7 @@ use solana_mayo2::{
 };
 use vector_interface::{key_and_added, signed, Entry, EXPAND_LEN, IDENTITY};
 
-pinocchio::program_entrypoint!(process_instruction);
+pinocchio::program_entrypoint_with_r2!(process_instruction);
 // Nothing allocates: every buffer is on the stack. An allocation panics.
 pinocchio::no_allocator!();
 pinocchio::nostd_panic_handler!();
@@ -44,13 +44,13 @@ const _: () = assert!((IDENTITY + PUBLIC_KEY_LEN).is_multiple_of(8));
 struct Piece([u8; EXPAND_LEN]);
 
 pub fn process_instruction(
-    _program_id: &Address,
+    program_id: &Address,
     accounts: &mut [AccountView],
     instruction_data: &[u8],
 ) -> ProgramResult {
     match accounts {
         [vector] => expand(vector),
-        _ => vector_interface::verify(accounts, instruction_data, verify),
+        _ => vector_interface::verify(program_id, accounts, instruction_data, verify),
     }
 }
 
@@ -78,12 +78,8 @@ fn expand(vector: &AccountView) -> ProgramResult {
     Ok(())
 }
 
-/// Check that the key `identity` signed `entry`'s message.
-pub fn verify(identity: &[u8], entry: &Entry) -> ProgramResult {
-    // The key never changes.
-    if entry.next_key.is_some() {
-        return Err(ProgramError::InvalidInstructionData);
-    }
+/// Check that the key `identity` signed `entry`'s digest.
+pub fn verify(identity: &[u8], entry: Entry) -> ProgramResult {
     // Read in place, as 64-bit words, after the public key.
     let key = identity
         .get(PUBLIC_KEY_LEN..)
@@ -91,7 +87,7 @@ pub fn verify(identity: &[u8], entry: &Entry) -> ProgramResult {
         .ok_or(ProgramError::InvalidAccountData)?;
     let signature = Mayo2Signature::try_from_slice(entry.signature)
         .map_err(|_| ProgramError::InvalidInstructionData)?;
-    match signature.verify_with_prepared(&signed(entry.message), key) {
+    match signature.verify_with_prepared(&signed(entry.digest), key) {
         true => Ok(()),
         false => Err(ProgramError::MissingRequiredSignature),
     }

@@ -5,7 +5,7 @@
   "program": {
     "kind": "programNode",
     "name": "vectorMayo2",
-    "publicKey": "mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1",
+    "publicKey": "D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW",
     "version": "0.1.0",
     "instructions": [
       {
@@ -23,33 +23,19 @@
           },
           {
             "kind": "instructionAccountNode",
-            "name": "message",
+            "name": "digest",
             "isWritable": false,
             "isSigner": false,
             "docs": [
-              "The message, as an address: no account is there"
-            ]
+              "The digest, as an address: no account is there"
+            ],
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
           }
         ],
         "arguments": [
-          {
-            "kind": "instructionArgumentNode",
-            "name": "discriminator",
-            "defaultValueStrategy": "omitted",
-            "type": {
-              "kind": "numberTypeNode",
-              "format": "u8",
-              "endian": "le"
-            },
-            "defaultValue": {
-              "kind": "numberValueNode",
-              "number": 0
-            },
-            "display": {
-              "kind": "structFieldDisplayNode",
-              "skip": "always"
-            }
-          },
           {
             "kind": "instructionArgumentNode",
             "name": "signature",
@@ -67,13 +53,11 @@
             }
           }
         ],
-        "discriminators": [
-          {
-            "kind": "fieldDiscriminatorNode",
-            "name": "discriminator",
-            "offset": 0
-          }
-        ]
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Verify MAYO-2 signature",
+          "interpolatedIntent": "Verify MAYO-2 signature by vector ${accounts.vector}"
+        }
       }
     ]
   }
