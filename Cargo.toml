@@ -13,9 +13,9 @@ pinocchio = { version = "0.12.0", default-features = false }
 solana-address = "2.6.0"
 vector-mayo2 = { path = "sdk", default-features = false }
 # Until Vector's crates are on crates.io.
-vector-signer = { git = "https://github.com/tiago18c/vector", rev = "76d2f458d37fed8582882a10600760b9d1629ecf" }
-vector-testing = { git = "https://github.com/tiago18c/vector", rev = "76d2f458d37fed8582882a10600760b9d1629ecf" }
-vector-interface = { git = "https://github.com/tiago18c/vector", rev = "76d2f458d37fed8582882a10600760b9d1629ecf" }
+vector-signer = { git = "https://github.com/tiago18c/vector", rev = "cceb5c9c8d098910b6b02261e0afbc27a0e36561" }
+vector-testing = { git = "https://github.com/tiago18c/vector", rev = "cceb5c9c8d098910b6b02261e0afbc27a0e36561" }
+vector-interface = { git = "https://github.com/tiago18c/vector", rev = "cceb5c9c8d098910b6b02261e0afbc27a0e36561" }
 
 # What `solana-verify` builds with.
 [workspace.metadata.cli]
