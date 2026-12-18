@@ -7,7 +7,7 @@ A [Vector](https://github.com/blueshift-gg/vector) account controlled by a [MAYO
 
 | | |
 |---|---|
-| Program ID | `mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1` |
+| Program ID | `D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW` |
 | Identity | the 2,928-byte public key, then 119,712 bytes prepared from it |
 | Signature | 239 bytes |
 | The key signs | `"vector:" \|\| digest` |

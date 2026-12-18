@@ -11,7 +11,7 @@ use solana_address::Address;
 
 #[cfg(feature = "idl")]
 codama::codama_program!(name = "vector-mayo2");
-declare_id!("mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1");
+declare_id!("D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW");
 
 /// Length of a public key: what an account is created with.
 pub const PUBLIC_KEY_LEN: usize = 2_928;

@@ -15,7 +15,7 @@ export const MAYO2_SIGNATURE_LEN = 239;
 export const MAYO2_IDENTITY_LEN = 122640;
 
 /** The MAYO-2 (NIST round 3) verifier. */
-export const MAYO2 = new PublicKey("mayo2bhketWEHZRAEsRv6WuVfdqWMkkKxJNBbxLnvw1");
+export const MAYO2 = new PublicKey("D6xQFYG6NXYwh5C3J7HfoQrezBbfe867PZivQHgPmGgW");
 
 /** A 2,928-byte public key. Its private key signs the message it is given. */
 export function mayo2(publicKey: Uint8Array): Key {
