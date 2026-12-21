@@ -21,12 +21,11 @@ use solana_mayo2::{Mayo2Pubkey, MAYO2_PREPARED_PUBKEY_LEN};
 use solana_program_error::ProgramError;
 use vector_mayo2::{Mayo2, ID as MAYO2, IDENTITY_LEN, PUBLIC_KEY_LEN, SIGNATURE_LEN};
 use vector_signer::{
-    execute, find_vector_pda, signed, Account as Vector, Options, Prepared, SignError,
-    VectorAccount,
+    execute, find_vector_pda, signed, Account as Vector, Prepared, SignError, VectorAccount,
 };
 use vector_testing::{
-    account_len, build_vector_account, load_vector, process_transaction, stored, unsigned, Scheme,
-    NONCE,
+    account_len, build_vector_account, load_vector, outer_signer, process_transaction, stored,
+    unsigned, Scheme, NEVER_EXPIRES, NONCE,
 };
 
 type PublicKey = [u8; PUBLIC_KEY_LEN];
@@ -127,10 +126,10 @@ impl Registration {
         mollusk.compute_budget.compute_unit_limit = 1_400_000;
         let (pk, sk) = keypair(7);
         let (system_program, system_program_account) = keyed_account_for_system_program();
-        let payer = Address::new_unique();
+        let payer = outer_signer();
         let funded = Account::new(FUNDS, 0, &system_program);
         Self {
-            instructions: Vector::new(Mayo2::new(pk)).initialize(&payer),
+            instructions: Vector::new(Mayo2::new(pk)).initialize(&payer).unwrap(),
             accounts: vec![
                 (payer, funded.clone()),
                 (Address::new_unique(), funded),
@@ -293,8 +292,9 @@ fn initialize_refuses_a_key_of_another_length() {
 /// A first `Initialize` stores whatever it carries. One carrying the public
 /// key and then bytes of the caller's choosing would read as a prepared key
 /// under way. The verifier expands only an account created with exactly the
-/// public key, so such an account never gets a nonce. 7,200 more bytes are
-/// the most a first call can carry.
+/// public key, and every `Initialize` asks it to expand at least once, so such
+/// an account is never created. 7,200 more bytes are the most a first call
+/// can carry.
 #[test]
 fn an_account_created_with_more_than_the_public_key_never_completes() {
     for extra in [1, 1_024, 7_200] {
@@ -303,21 +303,12 @@ fn an_account_created_with_more_than_the_public_key_never_completes() {
         key.resize(key.len() + extra, 0);
         let vector = find_vector_pda(&MAYO2, &key).0;
         registration.accounts[VECTOR].0 = vector;
-        let [mut first, mut later] = [0, 1].map(|i| registration.instructions[i].clone());
+        let mut first = registration.instructions[0].clone();
         first.accounts[1].pubkey = vector;
-        later.accounts[1].pubkey = vector;
         first.data = [&first.data[..3], &key].concat();
 
-        // With no room left for an `Expand`, the first call succeeds, and
-        // every later one refuses.
-        let mut result = registration.send(&first).0;
-        assert_eq!(result.is_ok(), extra == 7_200);
-        if result.is_ok() {
-            assert_eq!(registration.vector().data[..32], [0; 32]);
-            result = registration.send(&later).0;
-        }
         assert_eq!(
-            result,
+            registration.send(&first).0,
             ProgramResult::Failure(ProgramError::InvalidAccountData)
         );
     }
@@ -343,14 +334,14 @@ fn an_account_migrates_to_another_key() {
     registration.accounts[VECTOR] = (vector, account);
     registration.mollusk.warp_to_slot(5);
 
-    let calls = old.migrate(&payer, &Mayo2::new(registration.pk));
+    let calls = old.migrate(&payer, &Mayo2::new(registration.pk)).unwrap();
     let first = execute(
         &mut [old
             .at(NONCE, ())
             .sign_with(|bytes| Ok(sign_bytes(bytes, &old_sk).to_vec()))],
         &payer,
         &calls[..1],
-        &Options::default(),
+        &NEVER_EXPIRES,
     )
     .unwrap();
     let result = process_transaction(
@@ -374,7 +365,7 @@ fn an_account_migrates_to_another_key() {
             .sign_with(|bytes| Ok(sign_bytes(bytes, &registration.sk).to_vec()))],
         &payer,
         &[],
-        &Options::default(),
+        &NEVER_EXPIRES,
     )
     .unwrap();
     process_transaction(

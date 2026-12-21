@@ -18,6 +18,8 @@ const json = (ix: TransactionInstruction) => ({
 });
 const feePayer = new PublicKey(fixture.feePayer);
 const nonce = bytes(fixture.nonce);
+/** The fixture never expires. */
+const validUntil = 2n ** 64n - 1n;
 
 test("the key, its account and a signed transaction are the Rust SDK's", () => {
   const key = mayo2(bytes(fixture.publicKey));
@@ -37,7 +39,7 @@ test("the key, its account and a signed transaction are the Rust SDK's", () => {
   const account = vector(key);
   expect(account.address.toBase58()).toBe(fixture.address);
   expect(account.initialize(feePayer).map(json)).toEqual(fixture.initialize);
-  const prepared = prepare({ signers: [account.at(nonce, ...([] as const))], feePayer, instructions: [] });
+  const prepared = prepare({ signers: [account.at(nonce, ...([] as const))], feePayer, instructions: [], validUntil });
   expect(hex(prepared.digest)).toBe(fixture.digest);
   expect(hex(prepared.messages[0])).toBe(fixture.message);
   expect(prepared.finish([bytes(fixture.signature)]).map(json)).toEqual(fixture.instructions);

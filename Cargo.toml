@@ -3,7 +3,7 @@ resolver = "2"
 members = ["program", "sdk"]
 
 [workspace.package]
-version = "0.1.0-rc.1"
+version = "0.1.0-rc.2"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/blueshift-gg/vector-mayo2"
@@ -12,9 +12,9 @@ repository = "https://github.com/blueshift-gg/vector-mayo2"
 pinocchio = { version = "0.12.0", default-features = false }
 solana-address = "2.6.0"
 vector-mayo2 = { path = "sdk", default-features = false }
-vector-signer = "0.2.0-rc.1"
-vector-testing = "0.2.0-rc.1"
-vector-interface = "0.2.0-rc.1"
+vector-signer = "0.2.0-rc.2"
+vector-testing = "0.2.0-rc.2"
+vector-interface = "0.2.0-rc.2"
 
 # What `solana-verify` builds with.
 [workspace.metadata.cli]
