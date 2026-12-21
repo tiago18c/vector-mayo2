@@ -1,0 +1,17 @@
+{
+  "name": "Vector MAYO-2",
+  "logo": "",
+  "description": "MAYO-2 verifier for Vector accounts",
+  "project_url": "https://github.com/blueshift-gg/vector-mayo2",
+  "contacts": [],
+  "policy": "",
+  "preferred_languages": [
+    "en"
+  ],
+  "source_code": "https://github.com/blueshift-gg/vector-mayo2",
+  "source_release": "v0.1.0-rc.2",
+  "source_revision": "3c5cfd15de6a9d7c38d7fcd026ad17d98bfe2864",
+  "auditors": [],
+  "sdk": "https://github.com/blueshift-gg/vector-mayo2/tree/master/sdk",
+  "version": "0.1.0-rc.2"
+}
