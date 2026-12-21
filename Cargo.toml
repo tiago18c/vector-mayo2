@@ -12,9 +12,9 @@ repository = "https://github.com/blueshift-gg/vector-mayo2"
 pinocchio = { version = "0.12.0", default-features = false }
 solana-address = "2.6.0"
 vector-mayo2 = { path = "sdk", default-features = false }
-vector-signer = { git = "https://github.com/tiago18c/vector", rev = "86ae90cb0abaee5bb5e8f3efc9fc9340d4755f2f" }
-vector-testing = { git = "https://github.com/tiago18c/vector", rev = "86ae90cb0abaee5bb5e8f3efc9fc9340d4755f2f" }
-vector-interface = { git = "https://github.com/tiago18c/vector", rev = "86ae90cb0abaee5bb5e8f3efc9fc9340d4755f2f" }
+vector-signer = { git = "https://github.com/tiago18c/vector", rev = "088436ede1d810b6c65b3c2217ee074c0dedef7f" }
+vector-testing = { git = "https://github.com/tiago18c/vector", rev = "088436ede1d810b6c65b3c2217ee074c0dedef7f" }
+vector-interface = { git = "https://github.com/tiago18c/vector", rev = "088436ede1d810b6c65b3c2217ee074c0dedef7f" }
 
 # What `solana-verify` builds with.
 [workspace.metadata.cli]
